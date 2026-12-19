@@ -18,3 +18,16 @@ export function validateBody(schema) {
     next()
   }
 }
+
+// Checks the query string (?a=1&b=2) against a zod schema. Express does not allow
+// replacing req.query, so the cleaned values are put on req.validatedQuery.
+export function validateQuery(schema) {
+  return (req, res, next) => {
+    const result = schema.safeParse(req.query ?? {})
+    if (!result.success) {
+      throw new HttpError(400, 'Invalid input', formatIssues(result.error))
+    }
+    req.validatedQuery = result.data
+    next()
+  }
+}

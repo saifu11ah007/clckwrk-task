@@ -23,7 +23,7 @@ const name = z
 const website = z
   .string({ error: 'Website is required' })
   .trim()
-  .min(1, { error: 'Website is required' })
+  .min(1, { error: 'Website is required', abort: true }) // no second message when empty
   .refine(isValidWebsite, { error: 'Enter a valid website, e.g. acme.com' })
 
 const country = z
@@ -66,6 +66,9 @@ const editableFields = {
   contactName: optionalText(120),
   contactEmail,
 }
+
+// The agency's own fields; also used to check each row of a CSV import.
+export const agencyFieldsSchema = z.object(editableFields)
 
 // Unknown keys (stage, activity, createdBy...) are dropped, so they can't be set this way.
 export const createAgencySchema = z.object({

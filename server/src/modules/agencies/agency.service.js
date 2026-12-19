@@ -6,7 +6,7 @@ import { findAgencyInScope } from './agency.access.js'
 import { assertWebsiteFree, saveUnlessDuplicate } from './duplicates.js'
 import { chooseOwnerForNewAgency } from './owner.service.js'
 import { findFieldChanges, toUpdateFields } from './fieldChanges.js'
-import { ownershipScope } from '../auth/index.js'
+import { populateNotes } from './notes/notes.service.js'
 
 function withOwnerName(agency) {
   return agency.populate('owner', 'name')
@@ -31,14 +31,11 @@ export async function createAgency(user, input) {
   return withOwnerName(agency)
 }
 
+// The single-agency view is the only one that includes notes.
 export async function getAgency(user, agencyId) {
-  const agency = await findAgencyInScope(user, agencyId)
+  const agency = await findAgencyInScope(user, agencyId, '+notes')
+  await populateNotes(agency)
   return withOwnerName(agency)
-}
-
-// Plain list for now; search, filters and paging are added in phase 6.
-export async function listAgencies(user) {
-  return Agency.find(ownershipScope(user)).sort({ createdAt: -1 }).populate('owner', 'name')
 }
 
 // Saves only the fields that really changed, together with one "updated"

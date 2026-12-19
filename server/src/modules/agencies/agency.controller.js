@@ -1,10 +1,5 @@
-import {
-  createAgency,
-  getAgency,
-  listAgencies,
-  updateAgency,
-  deleteAgency,
-} from './agency.service.js'
+import { createAgency, getAgency, updateAgency, deleteAgency } from './agency.service.js'
+import { listAgencies } from './search/listAgencies.js'
 import { reassignAgency } from './owner.service.js'
 import { listActivity } from './activity.service.js'
 import { parsePage } from '../../shared/pagination.js'
@@ -15,8 +10,8 @@ export async function create(req, res) {
 }
 
 export async function list(req, res) {
-  const agencies = await listAgencies(req.user)
-  res.json({ agencies })
+  const result = await listAgencies(req.user, req.validatedQuery)
+  res.json(result)
 }
 
 export async function getOne(req, res) {
