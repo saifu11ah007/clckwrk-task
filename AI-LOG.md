@@ -92,3 +92,5 @@
 - **Then asked:** "please create the readme md file and lemme know when to push it" and gave the choices write-up text to include; said the final report comes later, "not now".
 - **User wrote without AI (as far as this chat shows):** the full choices write-up (how associates are kept apart, how stages and history are stored, what to improve). AI pasted it into the README unchanged.
 - **AI produced:** README.md (132 lines): requirements, run steps, seed logins, sample CSV result, how tests run and what they cover, features, API table, project layout, document list. Did not write the missing stage/notes/follow-up tests (not asked).
+- **User committed and pushed** the README ("md files added", 4c14360) before asking for the report.
+- **Asked:** "final report". **AI produced:** AI-REPORT.md (121 lines, the 6 sections from CLAUDE.md) in the repo root. AI first checked that server/src and server/scripts in the repo are identical to AI's last version (they are), and used that in section 5.
