@@ -32,11 +32,12 @@ view differs from the brief and lists that as an improvement.
 **Tests and the access rule.** Saif asked whether Postman testing could replace automated tests;
 Claude quoted the brief (tests required) and Saif delegated the stack ("the easiest way possible").
 He added his own safety amendment: tests refuse to run unless the database name ends in `_test`.
-The repo has 160 passing API tests for login, sessions, roles and the access rule (another
-associate's agency is a 404 on read, edit, activity and list). There are **no** automated tests
-for stage changes (TC-07, which the brief asks for), notes, follow-ups or the overdue view: Saif
-deferred tests to the end ("we do this at the end as i test it out myself") and they were not
-written.
+The repo has 160 API tests from before 19 Dec for login, sessions, roles and the access rule
+(another associate's agency is a 404 on read, edit, activity and list). Tests for stage changes
+(TC-07, which the brief asks for), notes, follow-ups and the overdue view were missing: Saif had
+deferred tests to the end ("we do this at the end as i test it out myself"). After Claude pointed
+out the gap at hand-in, Saif asked for them ("ok then add the automated tests too please") and
+Claude wrote 29 more (TC-02, 05, 07, 08, 09, 11, 13 among them), for 189 in total.
 
 **Weaker moments.** Saif first proposed finding duplicates by name or email before website; Claude
 pointed out the brief defines duplicates by website, and he switched. A `DELETE` route existed in
@@ -109,7 +110,7 @@ Nothing in the log shows Claude stating a library API or fact that turned out to
 | Login and access rules | Rules decided by Saif; code was already in the repo before this log's review, authorship unknown | Unknown for the code |
 | Pipeline and follow-ups | Rules by Saif (any-stage moves, 409 on stale moves, past follow-ups, overdue scope); code by Claude | High |
 | React UI | Design direction, bans, reference style and logo choice by Saif; theme CSS adapted by Claude from Saif's reference; the 69-file React client by Claude in one pass | High |
-| Tests | The 160 tests were already in the repo before the review, authorship unknown; Claude added none | Unknown |
+| Tests | The 160 earlier tests were already in the repo before the review, authorship unknown. The 29 tests for stage changes, notes, follow-ups and overdue (4 files): Claude, about 100% | Unknown for the 160, high for the 29 |
 | README | Choices write-up by Saif; the rest by Claude | High |
 
 ## 6. What I couldn't see

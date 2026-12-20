@@ -58,7 +58,9 @@ Runs the server's automated API tests (Vitest + Supertest) against a separate lo
 `outreach_test`. The tests refuse to run on any database whose name doesn't end in `_test`, so a
 wrong `.env` can never wipe real data. They cover login and sessions, roles, the access rule
 (another associate's agency is a 404 on every route), adding, editing, deleting and reassigning
-agencies, duplicate websites, CSV import, search, filters and paging.
+agencies, duplicate websites, CSV import, search, filters and paging, stage moves (including the
+409 when two people move the same agency), notes and their edit history, follow-ups and the
+overdue view.
 
 ## Choices write-up
 
