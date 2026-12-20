@@ -1,23 +1,12 @@
-:root {
-  --black: #0a0a0a;
-  --white: #ffffff;
-  --lime: #c6ff3d;
-  --grey: #8a8a8a;
-  --radius: 14px;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: var(--black);
-  background: var(--white);
-}
-
-* { box-sizing: border-box; }
-body { margin: 0; }
-
-.setup {
-  max-width: 480px;
-  margin: 15vh auto;
-  padding: 24px;
-  border: 2px solid var(--black);
-  border-radius: var(--radius);
-}
-.setup h1 { margin: 0 0 8px; }
-.setup p { margin: 0; padding: 8px 12px; background: var(--lime); border-radius: var(--radius); display: inline-block; }
+/* App-level base styles. Tokens and components live in the three tracker-*.css files. */
+html, body, #root { height: 100%; }
+.ot-app { position: relative; height: 100dvh; overflow: hidden; }
+.ot-center { display: flex; height: 100%; align-items: center; justify-content: center; gap: 12px; color: var(--text-secondary); }
+.ot-skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; }
+.ot-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ot-row--between { justify-content: space-between; }
+.ot-stack { display: flex; flex-direction: column; gap: 12px; }
+.ot-linkbtn { height: auto; padding: 0; font-weight: 700; text-align: left; white-space: normal; }
+.ot-earlier { margin: 0; padding-left: 16px; font-size: 13px; color: var(--text-secondary); }
+a.ot-sidenav, a.ot-bottomnav-item { text-decoration: none; }
+.ot-agency--ghost { opacity: .35; }

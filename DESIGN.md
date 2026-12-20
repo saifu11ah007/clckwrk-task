@@ -132,6 +132,13 @@ plainly somewhere else.
 | App shell | `ot-sidenav`, `ot-display`, `ot-kicker`, `ot-section`, `ot-cardbtn` |
 | Personality | `ot-hand`, `ot-stamp`, `ot-doodle-stroke` |
 
+## 5b. Logo and icons
+
+- **Mark (option B, reach out):** a lime contact dot with two signal arcs going out, you reaching an agency. Two versions: `client/src/assets/logo-mark.svg` for ink backgrounds (paper ring, lime and paper arcs) and `logo-mark-paper.svg` for light backgrounds (ink ring and arcs, since lime or paper lines vanish on paper). Favicon: `client/public/favicon.svg` (the ink version on an ink square, replacing Vite's default).
+- **Wordmark:** "outreach" in Bricolage Grotesque 800 + "tracker" in Patrick Hand, tilted -4 degrees. On ink, "tracker" is lime; on paper it sits on a lime patch (lime text on paper is unreadable).
+- **Options A (card stack) and C (stamp)** stay on the Logo page of the canvas for reference, not used.
+- **Navigation icons:** board, list, overdue, import, me. 24 px grid, 2 px stroke in `currentColor`, round caps, drawn by us (no icon pack). Paths in `client/src/assets/nav-icons.js`. Sidebar uses 19 px, bottom tab bar 23 px with the overdue count as a badge on the icon.
+
 ## 6. Screens
 
 | # | Screen | Route | What it shows | API |
@@ -144,7 +151,7 @@ plainly somewhere else.
 | 6 | Overdue | `/overdue` | Active stages only, oldest first; "Tomorrow 10:00" quick reschedule; "All caught up" stamp when empty | GET /api/agencies/overdue |
 | 7 | Import | `/import` | Dropzone, owner picker for leads, progress while the server works, then added and skipped counts and a row, website, reason table | POST /api/agencies/import |
 | 8 | Session ended | dialog | Shown on any 401 after sign-in; "Sign in again" | any 401 |
-| 9 | Phone board | same routes under 720 px | Stage tabs, one column at a time, swipe right for the next stage, left for the previous, Lost button, undo toast | PATCH /:id/stage |
+| 9 | Phone layout | same routes under 720 px | Bottom tab bar; board as stage tabs with swipe cards (right next, left previous, Lost button, undo toast); lists as cards; full-screen drawer | PATCH /:id/stage |
 
 App shell (desktop): ink sidebar 248 px (Pipeline, Agencies, Overdue with count, Import CSV; user card
 with role badge and Sign out), top bar with page title, name search, Import CSV and Add agency.
@@ -169,9 +176,16 @@ with role badge and Sign out), top bar with page title, name search, Import CSV 
 
 | Width | Layout |
 |---|---|
-| 1200 px and up | Sidebar + six board columns |
-| 720 to 1199 px | Sidebar collapses to a top bar; board scrolls sideways inside its box |
-| Under 720 px | Phone layout: stage tabs, swipe cards, bottom bar (Board, Overdue, Import, Me) |
+| 1024 px and up | Ink sidebar (248 px) on the left, six board columns, table lists |
+| 720 to 1023 px | Sidebar becomes an ink top bar (logo mark, nav, avatar, Sign out); the board scrolls sideways inside its box; dialogs and drawer unchanged |
+| Under 720 px | Compact ink header, page title with full-width search and Add agency; nav moves to a bottom tab bar (Board, List, Overdue, Import); the board shows one stage at a time with stage tabs and swipe cards (Back / Lost / Next buttons too); lists become stacked cards; drawer goes full screen; dialogs sit at the bottom; forms go to one column |
+
+Shell classes (all in `tracker-components.css`): `ot-shell`, `ot-sidebar` (`-logo`, `-nav`, `-spacer`, `-user`),
+`ot-appmain`, `ot-topbar` (`-actions`, `-search`), `ot-content`, `ot-bottomnav` > `ot-bottomnav-item`,
+`ot-stagetabs` > `ot-stagetab`, `ot-grid-2`, `ot-drawer-panel`, `ot-toast-dock`, and the sign-in screen
+`ot-login`, `ot-login-brand`, `ot-login-title`, `ot-login-cards`, `ot-login-form`. Helpers: `ot-hide-md`
+(hidden under 1024 px) and `ot-hide-sm` (hidden under 720 px). The React side uses
+`window.matchMedia('(max-width: 719px)')` only to swap the board and list layouts; everything else is CSS.
 
 ## 9. Accessibility
 
